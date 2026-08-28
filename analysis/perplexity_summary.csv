@@ -1,0 +1,3 @@
+experiment,static_perplexity,adaptive_perplexity,perplexity_delta_percent,storage_reduction_percent,final_policy
+high_pressure_ppl,666.610374238417,735.653728141384,10.357377648352251,8.559498956158663,pressure=high; score=0.706; memory_util=100.0%
+low_pressure_ppl,666.610374238417,666.610374238417,0.0,0.0,pressure=low; score=0.006; memory_util=0.0%

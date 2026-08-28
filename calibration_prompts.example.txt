@@ -1,0 +1,44 @@
+Explain why caching keys and values reduces autoregressive language-model latency.
+Summarize the trade-off between model accuracy, memory capacity, and inference throughput.
+Write a short explanation of virtual memory and page replacement.
+Describe a practical method for monitoring GPU memory during model inference.
+What factors make long-context language-model generation expensive?
+Explain quantization error in neural-network inference.
+Define a key-value cache and describe its role in transformer decoding.
+Why does greedy decoding recompute the same attention keys for every generated token without a cache?
+List three reasons long-context inference is harder than short-context inference.
+Describe the difference between prefill and decode phases of transformer inference.
+Explain what "mixed-precision" means and why activations are commonly kept in higher precision than weights.
+When should a system use 2-bit, 3-bit, and 4-bit quantization for KV cache entries?
+How does the size of a KV cache scale with sequence length, number of layers, and number of attention heads?
+Write a Python function that returns the number of bytes used by a KV cache of shape (batch, layers, seq, heads, head_dim) in fp16.
+Implement a function in Python that computes the per-layer L2 gradient norm of a 2D weight matrix using only NumPy.
+Write a function in Python that simulates least-recently-used page replacement on a sequence of memory accesses.
+Write a short Python class that implements a fixed-size FIFO cache with get and put methods.
+Write a function in Python that returns the rolling mean of a 1D NumPy array with a given window size, without using a library convolution.
+Write a Python function that finds the longest increasing subsequence in a list of integers.
+Write a Python function that converts a binary tree stored as a nested list into a list of values in level-order.
+Compute the area of a triangle with base 7 and height 11.
+A train leaves station A at 9:00 traveling at 60 km/h toward station B. Another leaves B at 10:00 traveling at 80 km/h toward A. If the stations are 300 km apart, at what time do they meet?
+If a coin is flipped three times, what is the probability of getting exactly two heads?
+Solve the equation 2x + 5 = 17 for x.
+A rectangle has a perimeter of 36 cm and a length of 10 cm. Find its width.
+Find the sum of the first 20 positive integers.
+What is the derivative of f(x) = 3x^2 - 4x + 7 with respect to x?
+If a six-sided die is rolled twice, what is the probability that the sum of the two rolls is 7?
+A car travels 150 km in 2 hours and 30 minutes. What is its average speed in km/h?
+Translate the following English sentence to French: "The weather is nice today, so we will go for a walk in the park."
+Provide a brief biography of Marie Curie in three sentences.
+Name the four largest countries by land area.
+List the seven continents of the world in order of population from largest to smallest.
+What is the capital city of Australia, and how does it differ from the country's largest city?
+Who wrote the novel "Pride and Prejudice," and in which year was it first published?
+Describe the water cycle in four steps.
+List three differences between weather and climate.
+Summarize the plot of "Romeo and Juliet" in two sentences.
+Write a short story about a child who finds a talking cat in their backyard, in three sentences.
+Given the following passage, answer the question: "The mitochondria is the powerhouse of the cell. It generates most of the chemical energy needed to power the cell's biochemical reactions. The energy is stored in adenosine triphosphate (ATP)." Question: Where is ATP produced?
+Translate "Good morning, how are you today?" into Spanish.
+List the prime numbers between 1 and 30.
+Write a haiku about machine learning.
+Given the numbers [4, 1, 7, 3, 9, 2], sort them in ascending order and then compute their median.

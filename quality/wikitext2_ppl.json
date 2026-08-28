@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "text_file": "evaluation_text.wikitext2.txt",
+  "max_tokens": 1024,
+  "chunk_size": 256,
+  "chunks_evaluated": 4,
+  "static": {
+    "mode": "static",
+    "evaluated_tokens": 1024,
+    "mean_negative_log_likelihood": 4.667445316868154,
+    "perplexity": 106.42551138973647,
+    "chunk_perplexities": [
+      67.6136186382335,
+      132.89226429749402,
+      123.02069353129406,
+      116.05689060956891
+    ],
+    "final_policy": "static offline allocation",
+    "elapsed_seconds": 858.5655292000156,
+    "adaptive_kv_storage_bytes": 1474560,
+    "peak_live_materialized_bytes": 262144,
+    "fused_advantage_bytes": 0,
+    "fused_advantage_ratio": 0.0
+  },
+  "adaptive": {
+    "mode": "adaptive",
+    "evaluated_tokens": 1024,
+    "mean_negative_log_likelihood": 4.667445316868154,
+    "perplexity": 106.42551138973647,
+    "chunk_perplexities": [
+      67.6136186382335,
+      132.89226429749402,
+      123.02069353129406,
+      116.05689060956891
+    ],
+    "final_policy": "pressure=low; score=0.007; memory_util=0.0%",
+    "elapsed_seconds": 829.7268984999973,
+    "adaptive_kv_storage_bytes": 1474560,
+    "peak_live_materialized_bytes": 262144,
+    "fused_advantage_bytes": 0,
+    "fused_advantage_ratio": 0.0
+  },
+  "perplexity_delta_percent": 0.0,
+  "adaptive_chunk_ppl_mean": 109.89586676914763,
+  "adaptive_chunk_ppl_std": 25.133852164881738
+}

@@ -1,0 +1,10 @@
+{"id": "bench-01", "prompt": "Explain why caching keys and values reduces autoregressive language-model latency."}
+{"id": "bench-02", "prompt": "Summarize the trade-off between model accuracy, memory capacity, and inference throughput."}
+{"id": "bench-03", "prompt": "Write a short explanation of virtual memory and page replacement."}
+{"id": "bench-04", "prompt": "Describe a practical method for monitoring GPU memory during model inference."}
+{"id": "bench-05", "prompt": "What factors make long-context language-model generation expensive?"}
+{"id": "bench-06", "prompt": "Explain quantization error in neural-network inference."}
+{"id": "bench-07", "prompt": "Define a key-value cache and describe its role in transformer decoding."}
+{"id": "bench-08", "prompt": "Why does greedy decoding recompute the same attention keys for every generated token without a cache?"}
+{"id": "bench-09", "prompt": "List three reasons long-context inference is harder than short-context inference."}
+{"id": "bench-10", "prompt": "Describe the difference between prefill and decode phases of transformer inference."}

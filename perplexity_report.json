@@ -1,0 +1,21 @@
+{
+  "static": {
+    "mode": "static",
+    "evaluated_tokens": 66,
+    "mean_negative_log_likelihood": 4.466800810261206,
+    "perplexity": 87.07769884516975,
+    "elapsed_seconds": 11.68491410000206,
+    "adaptive_kv_storage_bytes": 890880,
+    "final_policy": "static offline allocation"
+  },
+  "adaptive": {
+    "mode": "adaptive",
+    "evaluated_tokens": 66,
+    "mean_negative_log_likelihood": 4.466800810261206,
+    "perplexity": 87.07769884516975,
+    "elapsed_seconds": 8.579694500000187,
+    "adaptive_kv_storage_bytes": 890880,
+    "final_policy": "pressure=low; score=0.590; memory_util=84.1%"
+  },
+  "perplexity_delta_percent": 0.0
+}

@@ -1,0 +1,8 @@
+# Reference configuration for the Phase 1 vLLM benchmark.
+model: Qwen/Qwen2.5-7B-Instruct
+tensor_parallel_size: 2
+gpu_memory_utilization: 0.9
+enable_prefix_caching: true
+max_model_len: 16384
+host: 0.0.0.0
+port: 8001

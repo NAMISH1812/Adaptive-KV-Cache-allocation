@@ -1,0 +1,102 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\title{Adaptive KV Cache Allocation for Multi-User Transformer Serving}
+\author{\IEEEauthorblockN{Anonymous Author}
+\IEEEauthorblockA{Systems and Machine Learning Project}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+KV-cache capacity is a central bottleneck in long-context, multi-user
+transformer serving. We present a block-level allocation framework that
+compares a unified static pool, hash-based prefix sharing, fixed per-user
+budgets, and an adaptive LRU policy. The adaptive policy scores blocks using
+recency, access frequency, sharing benefit, and owner starvation credit. A
+CPU-runnable simulator and an OpenAI-compatible vLLM benchmark driver provide
+reproducible evaluation paths. Results show that the adaptive policy can
+reduce packed storage under pressure, but also expose the quality and
+end-to-end kernel limitations that must be addressed before production claims.
+\end{abstract}
+
+\section{Introduction}
+Autoregressive decoding repeatedly attends to prior keys and values. Keeping
+these tensors in a KV cache avoids recomputation, but the cache grows with
+sequence length, layer count, and attention width. A serving system must
+therefore decide which blocks to retain when concurrent requests exceed
+available memory. Prefix reuse improves capacity, while aggressive eviction
+can increase recomputation and latency.
+
+\section{Design}
+We represent a cache as fixed 16-token blocks indexed by a content hash.
+Identical blocks can be acquired by multiple requests through reference
+counts. Unified Static shares one pool and rejects allocations at capacity.
+Prefix Sharing adds global LRU eviction. Static Budget partitions the pool
+among users, improving isolation at the cost of unused capacity.
+
+Our Adaptive LRU policy assigns each block $b$ a utility
+\[
+ U(b)=w_rR(b)+w_fF(b)+w_sS(b)+w_uC(owner(b)).
+\]
+$R$ is recency, $F$ is a saturating hit-frequency score, $S$ is normalized
+sharing benefit, and $C$ is a starvation credit increased after rejection.
+When a new block is needed, the lowest-utility resident block is evicted.
+
+\section{Evaluation}
+The discrete-time simulator evaluates three workloads: shared-prefix
+multi-user chat, long-context question answering, and bursty mixed traffic.
+It reports TTFT, throughput, hit rate, evictions, OOM events, utilization, and
+Jain's fairness. A separate driver sends completion requests to a vLLM
+OpenAI-compatible endpoint configured with tensor parallelism of two and
+prefix caching enabled. ShareGPT and LongBench records are normalized to
+prompt strings without sending reference answers to the model.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../report/figures/throughput.png}
+\caption{Simulator throughput across allocation policies and workloads.}
+\label{fig:throughput}
+\end{figure}
+
+\section{Results}
+The checked-in constrained-memory experiment reduced packed KV storage by
+3.53\% and increased measured throughput by 1.68\%. Greedy-token agreement was
+55.47\%, demonstrating that storage reduction can alter decoding behavior.
+At low pressure, storage and agreement were unchanged. These numbers are
+reference results rather than production claims: packed bytes do not imply
+GPU savings without a fused dequantization-attention path, and token agreement
+is not task accuracy.
+
+\section{Ablation Plan}
+We vary cache pressure, user count, workload mix, and each utility term.
+Every configuration is repeated with at least three seeds. The primary
+comparison is adaptive LRU against prefix sharing; secondary comparisons
+measure fairness of Static Budget and the no-eviction behavior of Unified
+Static. LongBench task scores, Wikitext-2 perplexity, and GPU memory counters
+are required to assess quality and system-level benefit.
+
+\section{Related Work and Limitations}
+Paged KV management and prefix caching motivate block allocation and
+content-addressed reuse. This artifact intentionally isolates cache policy
+from continuous batching and model-kernel implementation. It does not yet
+implement a custom CUDA allocator, online task scoring, or statistical
+confidence intervals. These are necessary next steps for a complete systems
+evaluation.
+
+\section{Conclusion}
+Adaptive eviction provides a practical mechanism for trading cache reuse,
+fairness, and pressure resilience. The released simulator, configuration, and
+benchmark driver establish a reproducible baseline for GPU experiments. The
+next milestone is a fused implementation validated on ShareGPT and LongBench
+with repeated runs and quality measurements.
+
+\bibliographystyle{IEEEtran}
+\begin{thebibliography}{1}
+\bibitem{vllm}
+W. Kwon et al., ``Efficient Memory Management for Large Language Model
+Serving with PagedAttention,'' in \emph{Proc. SOSP}, 2023.
+\end{thebibliography}
+\end{document}

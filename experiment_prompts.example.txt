@@ -1,0 +1,6 @@
+Explain the purpose of a key-value cache in autoregressive language-model inference.
+Describe the trade-off between low-bit quantization and output quality.
+Summarize how a runtime controller can react to increasing GPU memory pressure.
+Write a short Python function that returns the rolling mean of a 1D list with a given window size.
+Solve the equation 3x - 7 = 11 for x, and explain each step.
+Write a haiku about machine-learning inference.
